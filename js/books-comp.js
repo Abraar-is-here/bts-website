@@ -131,7 +131,8 @@
     rank(racing, function (t) { return t.week.relVol == null ? null : -t.week.relVol; }, 'risk'); // lower ranks higher
     racing.forEach(function (t) {
       t.measurePts = { ret: pointsFor(P, t.rank.ret), ir: pointsFor(P, t.rank.ir), risk: pointsFor(P, t.rank.risk) };
-      t.score = W.return * t.measurePts.ret + W.ir * t.measurePts.ir + W.risk * t.measurePts.risk;
+      // Rounded so equal scores compare as equal (0.5 x 18 + 0.3 x 18 + 0.2 x 6 is 15.599... in floating point).
+      t.score = Math.round((W.return * t.measurePts.ret + W.ir * t.measurePts.ir + W.risk * t.measurePts.risk) * 1e6) / 1e6;
     });
     racing.sort(function (a, b) { return b.score - a.score || b.week.excess - a.week.excess || rv(a) - rv(b); });
     racing.forEach(function (t, i) {
