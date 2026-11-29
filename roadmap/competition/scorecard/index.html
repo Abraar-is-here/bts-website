@@ -120,9 +120,11 @@
     }
 
     @media print {
-      @page { size: A4; margin: 18mm; }
+      /* The 18mm margin is part of the content, not the @page box, so it prints the same
+         whatever the print dialog's margin setting ("None" would otherwise run to the edge). */
+      @page { size: A4; margin: 0; }
       body { background: #fff; }
-      .sc { max-width: none; padding: 0; }
+      .sc { max-width: none; padding: 18mm; }
       .sc__top { display: none; }
       .sc__eyebrow { margin-top: 0; }
       h2 { margin-top: 20px; }
@@ -131,7 +133,7 @@
       .rubric, .sheet, .pts { min-width: 0; }
       .rubric__name { font-size: 11.5pt; }
       th, td { padding-top: 6px; padding-bottom: 6px; }
-      .sheet-page { break-before: page; max-width: none; margin: 0; padding: 0; box-shadow: none; border-radius: 0; }
+      .sheet-page { break-before: page; max-width: none; margin: 0; padding: 18mm 0 0; box-shadow: none; border-radius: 0; }
       .sheet__head { margin-bottom: 8mm; }
       .sheet__head h2 { font-size: 22pt; }
       .sheet__who { margin-bottom: 8mm; font-size: 11pt; }
