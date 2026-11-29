@@ -83,25 +83,32 @@
     .band { display: block; margin-bottom: 2px; font-size: 0.8125rem; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
 
     /* The marking sheet: one row per desk, boxes to write in. */
-    .sheet__who { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 4px 0 16px; }
+    .sheet__who { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 60%; margin: 4px 0 18px; }
     .sheet__who div { display: flex; align-items: flex-end; gap: 10px; font-size: 0.9375rem; font-weight: 600; color: var(--ink); }
     .sheet__who span { flex: 1; height: 1.6em; border-bottom: 1px solid var(--rule-strong); }
-    .sheet { min-width: 760px; table-layout: fixed; }
+    .sheet { min-width: 600px; table-layout: fixed; }
     .sheet th, .sheet td { padding: 8px 6px; border: 1px solid var(--rule-strong); vertical-align: middle; }
     .sheet thead th { text-align: center; line-height: 1.25; }
     .sheet thead th:first-child { text-align: left; }
     .sheet thead small { display: block; font-weight: 400; color: var(--ink-3); }
     .sheet tbody th { font-weight: 600; color: var(--ink); }
     .sheet tbody th small { display: block; font-weight: 400; font-size: 0.8125rem; color: var(--ink-3); }
-    .sheet td { height: 50px; }
-    .sheet .col-desk { width: 21%; }
-    .sheet .col-mark { width: 8.5%; }
+    .sheet td { height: 56px; }
+    .sheet .col-desk { width: 28%; }
+    .sheet .col-mark { width: 12%; }
     .sheet .col-total { width: 9%; background: rgba(22, 24, 28, 0.04); }
-    .sheet .col-notes { width: 19%; }
+
+    /* The scorecard as a sheet of A4 paper on screen, so what you see is what prints. */
+    .sheet-page { box-sizing: border-box; width: 100%; max-width: 210mm; margin: 56px auto 0; padding: clamp(20px, 4vw, 14mm); background: #fff; border-radius: 2px; box-shadow: 0 1px 2px rgba(22, 24, 28, 0.08), 0 12px 32px rgba(22, 24, 28, 0.12); }
+    .sheet__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 24px; padding-bottom: 12px; margin-bottom: 18px; border-bottom: 1.5px solid var(--ink); }
+    .sheet__head h2 { margin: 2px 0 0; }
+    .sheet__comp { margin: 0; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-3); }
+    .sheet__key { margin: 0; font-size: 0.875rem; color: var(--ink-2); }
 
     /* After the pitch: the committee's step */
-    .sc-note { margin: 24px 0 0; padding: 16px 16px 16px 20px; border-left: 2px solid var(--ink); background: rgba(255, 255, 255, 0.55); }
+    .sc-note { max-width: 210mm; margin: 32px auto 0; padding: 16px 16px 16px 20px; border-left: 2px solid var(--ink); background: rgba(255, 255, 255, 0.55); }
     .sc-note p:last-child, .sc-note ol:last-child { margin-bottom: 0; }
+    .sc-note__title { margin: 0 0 4px; font-size: 1.25rem; }
     .pts { min-width: 560px; }
     .pts th, .pts td { text-align: center; font-variant-numeric: tabular-nums; }
     .pts th:first-child { text-align: left; }
@@ -109,11 +116,11 @@
     @media (max-width: 640px) {
       .sc-facts { grid-template-columns: minmax(0, 1fr); }
       .sc-facts div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
-      .sheet__who { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .sheet__who { max-width: none; }
     }
 
     @media print {
-      @page { size: A4; margin: 12mm; }
+      @page { size: A4; margin: 18mm; }
       body { background: #fff; }
       .sc { max-width: none; padding: 0; }
       .sc__top { display: none; }
@@ -124,11 +131,32 @@
       .rubric, .sheet, .pts { min-width: 0; }
       .rubric__name { font-size: 11.5pt; }
       th, td { padding-top: 6px; padding-bottom: 6px; }
-      .sheet-page { break-before: page; }
-      .sheet td { height: 15mm; }
+      .sheet-page { break-before: page; max-width: none; margin: 0; padding: 0; box-shadow: none; border-radius: 0; }
+      .sheet__head { margin-bottom: 8mm; }
+      .sheet__head h2 { font-size: 22pt; }
+      .sheet__who { margin-bottom: 8mm; font-size: 11pt; }
+      .sheet th, .sheet td { font-size: 10.5pt; }
+      .sheet td { height: 17mm; }
       .sc-table { overflow: visible; }
       tr { break-inside: avoid; }
       .no-print { display: none; }
+      /* Page 1 (how to mark and the criteria) on one sheet. */
+      h1 { font-size: 22pt; margin-top: 1mm; }
+      .sc__lead { margin-top: 2mm; line-height: 1.45; }
+      .sc-facts { margin-top: 4mm; }
+      .sc-facts div { padding-top: 2mm; padding-bottom: 2mm; }
+      .sc-facts dt { font-size: 8pt; }
+      .sc-facts dd { font-size: 9.5pt; }
+      h2 { margin: 3.5mm 0 1.5mm; font-size: 13.5pt; }
+      p, li { line-height: 1.4; }
+      li + li { margin-top: 1mm; }
+      .rubric th, .rubric td { padding: 1.6mm 3mm 1.6mm 0; font-size: 8.8pt; line-height: 1.35; }
+      .rubric__ask { margin-top: 1mm; font-size: 8.3pt; }
+      .rubric__out { display: none; }
+      .sc > p, .sc > ol li, .sc-facts dd { font-size: 9pt; }
+      .sc__lead { font-size: 10pt; }
+      .rubric th, .rubric td { font-size: 8.5pt; }
+      .rubric__ask { font-size: 8pt; }
     }
   </style>
 </head>
@@ -144,7 +172,7 @@
     <h1>Pitch scorecard</h1>
     <p class="sc__lead">
       Each desk pitches one trade idea in four minutes, then takes two to three minutes of questions.
-      Mark every desk on the same six criteria, from 1 to 10 each, for a total out of 60.
+      Mark every desk on the same five criteria, from 1 to 10 each, for a total out of 50.
     </p>
 
     <dl class="sc-facts">
@@ -155,20 +183,21 @@
 
     <h2>How to mark</h2>
     <ol>
-      <li>Mark each desk straight after its questions, before the next desk starts. Write a word or two of notes; they help when two desks end up close.</li>
+      <li>Mark each desk straight after its questions, before the next desk starts.</li>
       <li>Use whole numbers from 1 to 10. A 5 is a sound pitch with nothing wrong and nothing special. Keep 9 and 10 for a trade you would put your own money behind.</li>
       <li>Mark on your own and don&rsquo;t compare marks with the other judges until every desk has pitched.</li>
       <li>Judge the idea and how it is argued, not whether you agree with it. A well-argued short of something you like can still score 10.</li>
+      <li>The questions after each pitch aren&rsquo;t marked separately.</li>
       <li>You won&rsquo;t be told how any desk did in the trading week, and it shouldn&rsquo;t affect your marks.</li>
     </ol>
 
     <h2>The criteria</h2>
-    <p>Every pitch has to cover three parts in order: the trade, the thesis, then catalysts and risks. The first five criteria are the ones the desks were briefed on; the sixth covers the questions.</p>
-    <div class="sc-table" tabindex="0" role="region" aria-label="The six criteria and what each band of marks looks like">
+    <p>Every pitch has to cover three parts in order: the trade, the thesis, then catalysts and risks. These are the five criteria the desks were briefed on.</p>
+    <div class="sc-table" tabindex="0" role="region" aria-label="The five criteria and what each band of marks looks like">
       <table class="rubric">
-        <caption class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">The six criteria, and what a pitch at each band of marks looks like</caption>
+        <caption class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">The five criteria, and what a pitch at each band of marks looks like</caption>
         <thead>
-          <tr><th scope="col">Criterion</th><th scope="col">1&ndash;3</th><th scope="col">4&ndash;7</th><th scope="col">8&ndash;10</th></tr>
+          <tr><th scope="col">Criterion (each out of 10)</th><th scope="col">1&ndash;3</th><th scope="col">4&ndash;7</th><th scope="col">8&ndash;10</th></tr>
         </thead>
         <tbody>
           <tr>
@@ -201,23 +230,23 @@
             <td>Clear but flat or rushed. Leans on the slides in places.</td>
             <td>Confident and engaging. Talks to the panel, not the screen, and finishes inside four minutes.</td>
           </tr>
-          <tr>
-            <th scope="row"><span class="rubric__name">Questions</span><span class="rubric__out">out of 10</span><span class="rubric__ask">How do they handle your questions, and how good are theirs?</span></th>
-            <td>Dodges questions or can&rsquo;t answer them. Asks nothing of other desks.</td>
-            <td>Relevant but general answers. Few questions of other desks, or soft ones.</td>
-            <td>Answers directly, with numbers, and knows where the trade is weak. Asks other desks sharp questions about the thesis or the risk.</td>
-          </tr>
         </tbody>
       </table>
     </div>
 
+    <!-- The scorecard: one A4 page, printed one per judge. -->
     <section class="sheet-page" aria-labelledby="sheet-title">
-      <h2 id="sheet-title">Marking sheet</h2>
+      <header class="sheet__head">
+        <div>
+          <p class="sheet__comp">Bristol Trading Competition 2026 &middot; Mon 30 Nov</p>
+          <h2 id="sheet-title">Pitch scorecard</h2>
+        </div>
+        <p class="sheet__key">Each criterion 1&ndash;10 &middot; Total out of 50</p>
+      </header>
       <div class="sheet__who" aria-hidden="true">
         <div>Judge<span></span></div>
-        <div>Signature<span></span></div>
       </div>
-      <div class="sc-table" tabindex="0" role="region" aria-label="Marking sheet, one row per desk">
+      <div class="sc-table" tabindex="0" role="region" aria-label="Scorecard, one row per desk">
         <table class="sheet">
           <thead>
             <tr>
@@ -225,42 +254,40 @@
               <th scope="col" class="col-mark">Thesis<small>/10</small></th>
               <th scope="col" class="col-mark">Analysis<small>/10</small></th>
               <th scope="col" class="col-mark">Trade<small>/10</small></th>
-              <th scope="col" class="col-mark">Catalysts, risks<small>/10</small></th>
+              <th scope="col" class="col-mark">Catalysts &amp; risks<small>/10</small></th>
               <th scope="col" class="col-mark">Delivery<small>/10</small></th>
-              <th scope="col" class="col-mark">Questions<small>/10</small></th>
-              <th scope="col" class="col-total">Total<small>/60</small></th>
-              <th scope="col" class="col-notes">Notes</th>
+              <th scope="col" class="col-total">Total<small>/50</small></th>
             </tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Tash Munjanganja<small>Equities</small></th><td></td><td></td><td></td><td></td><td></td><td></td><td class="col-total"></td><td></td></tr>
-            <tr><th scope="row">Tolu Ayetan<small>Equities</small></th><td></td><td></td><td></td><td></td><td></td><td></td><td class="col-total"></td><td></td></tr>
-            <tr><th scope="row">Ibrahim Ali<small>Equities</small></th><td></td><td></td><td></td><td></td><td></td><td></td><td class="col-total"></td><td></td></tr>
-            <tr><th scope="row">Tom Hoad<small>Equities</small></th><td></td><td></td><td></td><td></td><td></td><td></td><td class="col-total"></td><td></td></tr>
-            <tr><th scope="row">Anay Mistry<small>FICC</small></th><td></td><td></td><td></td><td></td><td></td><td></td><td class="col-total"></td><td></td></tr>
-            <tr><th scope="row">Val Sinko<small>FICC</small></th><td></td><td></td><td></td><td></td><td></td><td></td><td class="col-total"></td><td></td></tr>
-            <tr><th scope="row">Manolo Kidel<small>FICC</small></th><td></td><td></td><td></td><td></td><td></td><td></td><td class="col-total"></td><td></td></tr>
-            <tr><th scope="row">Aled von Oppell<small>FICC</small></th><td></td><td></td><td></td><td></td><td></td><td></td><td class="col-total"></td><td></td></tr>
-            <tr><th scope="row">Manasvi Kommuri<small>Macro</small></th><td></td><td></td><td></td><td></td><td></td><td></td><td class="col-total"></td><td></td></tr>
-            <tr><th scope="row">Lenny Tucker<small>Macro</small></th><td></td><td></td><td></td><td></td><td></td><td></td><td class="col-total"></td><td></td></tr>
-            <tr><th scope="row">Emily Chiaia-Miller<small>Macro</small></th><td></td><td></td><td></td><td></td><td></td><td></td><td class="col-total"></td><td></td></tr>
+            <tr><th scope="row">Tash Munjanganja<small>Equities</small></th><td></td><td></td><td></td><td></td><td></td><td class="col-total"></td></tr>
+            <tr><th scope="row">Tolu Ayetan<small>Equities</small></th><td></td><td></td><td></td><td></td><td></td><td class="col-total"></td></tr>
+            <tr><th scope="row">Ibrahim Ali<small>Equities</small></th><td></td><td></td><td></td><td></td><td></td><td class="col-total"></td></tr>
+            <tr><th scope="row">Tom Hoad<small>Equities</small></th><td></td><td></td><td></td><td></td><td></td><td class="col-total"></td></tr>
+            <tr><th scope="row">Anay Mistry<small>FICC</small></th><td></td><td></td><td></td><td></td><td></td><td class="col-total"></td></tr>
+            <tr><th scope="row">Val Sinko<small>FICC</small></th><td></td><td></td><td></td><td></td><td></td><td class="col-total"></td></tr>
+            <tr><th scope="row">Manolo Kidel<small>FICC</small></th><td></td><td></td><td></td><td></td><td></td><td class="col-total"></td></tr>
+            <tr><th scope="row">Aled von Oppell<small>FICC</small></th><td></td><td></td><td></td><td></td><td></td><td class="col-total"></td></tr>
+            <tr><th scope="row">Manasvi Kommuri<small>Macro</small></th><td></td><td></td><td></td><td></td><td></td><td class="col-total"></td></tr>
+            <tr><th scope="row">Lenny Tucker<small>Macro</small></th><td></td><td></td><td></td><td></td><td></td><td class="col-total"></td></tr>
           </tbody>
         </table>
       </div>
+    </section>
 
-      <div class="sc-note">
-        <p><strong>After the last pitch</strong> (for the committee)</p>
-        <ol>
-          <li>Collect every judge&rsquo;s sheet and add up each desk&rsquo;s totals across the judges. Keep the Thesis and Analysis columns added up too.</li>
-          <li>Place the desks by that combined total. A tie goes to the higher Thesis marks, then the higher Analysis marks.</li>
-          <li>Each place earns pitch points from the table below. They are larger than the trading week&rsquo;s points because the pitch counts for 65% of the total and the week for 35%. The two are added together for the final standings.</li>
-        </ol>
-        <div class="sc-table">
-          <table class="pts">
-            <thead><tr><th scope="col">Place</th><th scope="col">1st</th><th scope="col">2nd</th><th scope="col">3rd</th><th scope="col">4th</th><th scope="col">5th</th><th scope="col">6th</th><th scope="col">7th</th><th scope="col">8th</th><th scope="col">9th</th><th scope="col">10th</th><th scope="col">11th</th></tr></thead>
-            <tbody><tr><th scope="row">Points</th><td>46</td><td>33</td><td>28</td><td>22</td><td>19</td><td>15</td><td>11</td><td>7</td><td>4</td><td>2</td><td>0</td></tr></tbody>
-          </table>
-        </div>
+    <section class="sc-note no-print" aria-labelledby="after-title">
+      <h2 id="after-title" class="sc-note__title">After the last pitch</h2>
+      <p>For the committee, not printed with the scorecard.</p>
+      <ol>
+        <li>Collect every judge&rsquo;s scorecard and add up each desk&rsquo;s totals across the judges. Keep the Thesis and Analysis columns added up too.</li>
+        <li>Place the desks by that combined total. A tie goes to the higher Thesis marks, then the higher Analysis marks.</li>
+        <li>Each place earns pitch points from the table below. They are larger than the trading week&rsquo;s points because the pitch counts for 65% of the total and the week for 35%. The two are added together for the final standings.</li>
+      </ol>
+      <div class="sc-table">
+        <table class="pts">
+          <thead><tr><th scope="col">Place</th><th scope="col">1st</th><th scope="col">2nd</th><th scope="col">3rd</th><th scope="col">4th</th><th scope="col">5th</th><th scope="col">6th</th><th scope="col">7th</th><th scope="col">8th</th><th scope="col">9th</th><th scope="col">10th</th></tr></thead>
+          <tbody><tr><th scope="row">Points</th><td>46</td><td>33</td><td>28</td><td>22</td><td>19</td><td>15</td><td>11</td><td>7</td><td>4</td><td>2</td></tr></tbody>
+        </table>
       </div>
     </section>
 
