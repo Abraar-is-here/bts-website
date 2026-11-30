@@ -176,7 +176,7 @@
   function load() {
     return Promise.all([
       getJSON('books/data/index.json'),
-      getJSON('books/data/competition.json'),
+      getJSON('books/data/competition.json?t=' + Date.now()),
       getJSON('books/data/benchmarks.json').catch(function () { return null; })
     ]).then(function (got) {
       var m = got[0], cfg = got[1], bm = got[2];
@@ -208,6 +208,12 @@
   // still on The Floor, so this keeps the places quiet rather than secret.)
   var PREVIEW = new URLSearchParams(location.search).get('preview') === '1';
   function shown(cfg) { return !!cfg.reveal || PREVIEW; }
+  // What is public when: the trading week from weekRevealAt, then the pitch results
+  // live as marks are entered, and the winners once pitchFinal is set.
+  function weekAt(cfg) { return Date.parse(cfg.weekRevealAt || '') || null; }
+  function weekShown(cfg) { var at = weekAt(cfg); return shown(cfg) || (at != null && Date.now() >= at); }
+  function pitchMarked(s) { return s.teams.filter(function (t) { return t.pitchPts != null; }); }
+  function pitchDone(cfg) { return !!cfg.pitchFinal; }
   function revealText(cfg) { return 'Results are revealed after the stock pitch, ' + (cfg.revealLabel || cfg.pitchDay.label) + '.'; }
 
   function el(tag, cls, text) {
@@ -238,7 +244,14 @@
     var behind = s.racing.filter(function (t) { return !t.week.complete; }).length;
     var p = el('p', 'cp-status' + (cfg.final ? ' is-final' : ''));
     p.appendChild(el('span', 'cp-status__dot'));
-    p.appendChild(el('span', null, cfg.final ? 'Final standings for the trading week.'
+    var nMarked = pitchMarked(s).length;
+    if (cfg.final && (nMarked || pitchDone(cfg))) {
+      p.appendChild(el('span', null, pitchDone(cfg) ? 'Final results: trading week and pitch.'
+        : 'Trading week final. Pitch results are coming in: ' + nMarked + ' of ' + s.racing.length + ' desks marked. This page updates by itself.'));
+      host.appendChild(p);
+      return;
+    }
+    p.appendChild(el('span', null, cfg.final ? 'Final standings for the trading week. Pitch results are added here as the judges\u2019 marks come in.'
       : !s.racing.length ? 'Waiting for the first exports from the week.'
       : 'Provisional. ' + (behind ? behind + ' of ' + s.racing.length + ' teams are marked before ' + F.day(cfg.week.to) + '; ' : '') + 'standings settle once every team’s export to ' + F.day(cfg.week.to) + ' is in.'));
     host.appendChild(p);
@@ -250,7 +263,7 @@
       { label: 'Place', cell: function (t) { return place(t.overall); } },
       { label: 'Team', cell: team },
       { label: 'Trading week', num: true, col: 'cp-col-split', cell: function (t) { return pts(t.weekPts); } },
-      { label: 'Pitch', num: true, col: 'cp-col-split', cell: function (t) { return t.pitchPts == null ? el('span', 'cp-muted', 'after ' + F.day(cfg.pitchDay.date)) : pts(t.pitchPts); } },
+      { label: 'Pitch', num: true, col: 'cp-col-split', cell: function (t) { return t.pitchPts == null ? el('span', 'cp-muted', 'to come') : pts(t.pitchPts); } },
       { label: 'Total', num: true, cell: function (t) { var p = pts(t.total); p.classList.add('cp-pts--total'); return p; } }
     ];
     if (!rows.length) { host.appendChild(el('p', 'cp-empty', 'No team has an account value inside the week yet. The table fills in as each desk’s export arrives.')); return; }
@@ -358,31 +371,102 @@
     draw();
   }
 
+  // The stock pitch: each desk's combined marks from all the judges, placed, with the
+  // pitch points that place earns. Desks still to be marked are listed underneath.
+  function pitchTable(host, cfg, s) {
+    var M = cfg.pitchMarks || {};
+    var done = s.teams.filter(function (t) { return t.pitchPlace; }).sort(function (a, b) { return a.pitchPlace - b.pitchPlace; });
+    var waiting = s.teams.filter(function (t) { return !t.pitchPlace && t.week; });
+    if (!done.length) {
+      host.appendChild(el('p', 'cp-empty', 'The pitch standings fill in here as the judges\u2019 marks come in, from ' + cfg.pitchDay.label + '.'));
+      return;
+    }
+    var cols = [
+      { label: 'Place', cell: function (t) { return place(t.pitchPlace); } },
+      { label: 'Team', cell: team },
+      { label: 'Judges\u2019 marks', full: 'Judges\u2019 marks, added up across the judges', num: true, cell: function (t) { return String(M[t.id].total); } },
+      { label: 'Pitch points', num: true, cell: function (t) { return pts(t.pitchPts); } }
+    ];
+    host.appendChild(root.BooksUI.table(cols, done, { caption: 'Stock pitch, placed by the judges\u2019 marks', cls: 'cp-table cp-table--board' }));
+    if (waiting.length && !pitchDone(cfg)) host.appendChild(el('p', 'cp-waiting', 'Still to be marked: ' + waiting.map(function (t) { return t.name; }).join(', ') + '.'));
+  }
+
+  // The winners, once the pitch is final: the top three overall.
+  function podium(host, cfg, s) {
+    var top = s.overall.filter(function (t) { return t.overall && t.overall <= 3; });
+    if (!top.length) return;
+    var box = el('section', 'cp-podium');
+    box.setAttribute('aria-labelledby', 'cp-podium-title');
+    var h = el('h2', 'cp-podium__title', 'Winners'); h.id = 'cp-podium-title';
+    box.appendChild(h);
+    var ol = el('ol', 'cp-podium__list');
+    top.forEach(function (t) {
+      var li = el('li', 'cp-podium__item cp-podium__item--' + t.overall);
+      li.appendChild(el('span', 'cp-podium__place', ordinal(t.overall)));
+      li.appendChild(el('span', 'cp-podium__name', t.name));
+      li.appendChild(el('span', 'cp-podium__desk', t.desk));
+      var p = pts(t.total); p.classList.add('cp-podium__pts');
+      li.appendChild(p);
+      li.appendChild(el('span', 'cp-podium__split', t.weekPts + ' trading week + ' + (t.pitchPts || 0) + ' pitch'));
+      ol.appendChild(li);
+    });
+    box.appendChild(ol);
+    host.appendChild(box);
+  }
+
   function page(main) {
     var hostStatus = main.querySelector('[data-cp-status]');
+    var hostWinners = main.querySelector('[data-cp-winners]');
     var hostBoard = main.querySelector('[data-cp-board]');
+    var hostPitch = main.querySelector('[data-cp-pitch]');
     var hostChart = main.querySelector('[data-cp-chart]');
     var hostWeek = main.querySelector('[data-cp-week]');
-    load().then(function (got) {
-      [hostStatus, hostBoard, hostChart, hostWeek].forEach(function (h) { h.textContent = ''; });
-      if (!shown(got.cfg)) {
+    var hosts = [hostStatus, hostWinners, hostBoard, hostPitch, hostChart, hostWeek].filter(Boolean);
+    var lastCfg = null, timer = null, polling = null;
+
+    function render(got) {
+      var cfg = got.cfg;
+      lastCfg = JSON.stringify([cfg.pitchMarks, cfg.pitch, cfg.pitchFinal, cfg.final, cfg.reveal, cfg.weekRevealAt]);
+      hosts.forEach(function (h) { h.textContent = ''; });
+      if (!weekShown(cfg)) {
         var held = el('div', 'cp-held');
-        held.appendChild(el('p', 'cp-held__title', 'Results are sealed until the pitch'));
-        held.appendChild(el('p', 'cp-held__text', revealText(got.cfg) + ' No desk pitches knowing where it stands. The trading-week points and the pitch points are added together then.'));
+        held.appendChild(el('p', 'cp-held__title', 'Results are sealed until ' + (cfg.weekRevealLabel || 'the pitch')));
+        held.appendChild(el('p', 'cp-held__text', 'The trading-week results are published at ' + (cfg.weekRevealLabel || cfg.pitchDay.label) + ', and the pitch results follow live as the judges mark each desk. This page updates by itself.'));
         hostBoard.appendChild(held);
-        hostWeek.appendChild(el('p', 'cp-empty', 'Each team’s week is shown here with the results.'));
+        if (hostPitch) hostPitch.appendChild(el('p', 'cp-empty', 'The pitch standings appear here with the results.'));
+        hostWeek.appendChild(el('p', 'cp-empty', 'Each team\u2019s week is shown here with the results.'));
+        // Open by itself at the reveal if the page is left open.
+        var at = weekAt(cfg), wait = at ? at - Date.now() : -1;
+        if (wait > 0 && wait < 864e5 && !timer) timer = setTimeout(function () { refresh(); }, wait + 1500);
         return;
       }
-      if (PREVIEW && !got.cfg.reveal) hostStatus.appendChild(el('p', 'cp-preview', 'Preview: these results are hidden from everyone else until they are revealed.'));
-      status(hostStatus, got.cfg, got.s);
-      leaderboard(hostBoard, got.cfg, got.s);
-      weekChart(hostChart, got.cfg, got.s);
-      if (got.s.racing.length) weekTable(hostWeek, got.cfg, got.s);
-      else hostWeek.appendChild(el('p', 'cp-empty', 'Each team’s week appears here once its export covers ' + got.cfg.week.label + '.'));
-    }).catch(function (e) {
-      console.error(e);
-      hostBoard.textContent = 'Couldn’t load the standings. Refresh to try again.';
-    });
+      if (PREVIEW && !cfg.reveal && !(weekAt(cfg) && Date.now() >= weekAt(cfg))) hostStatus.appendChild(el('p', 'cp-preview', 'Preview: these results are hidden from everyone else until ' + (cfg.weekRevealLabel || 'they are revealed') + '.'));
+      status(hostStatus, cfg, got.s);
+      if (hostWinners && pitchDone(cfg)) podium(hostWinners, cfg, got.s);
+      leaderboard(hostBoard, cfg, got.s);
+      if (hostPitch) pitchTable(hostPitch, cfg, got.s);
+      weekChart(hostChart, cfg, got.s);
+      if (got.s.racing.length) weekTable(hostWeek, cfg, got.s);
+      else hostWeek.appendChild(el('p', 'cp-empty', 'Each team\u2019s week appears here once its export covers ' + cfg.week.label + '.'));
+      // While the pitch results are coming in, check for new marks every 30 seconds.
+      if (!pitchDone(cfg) && !polling) polling = setInterval(poll, 30000);
+      if (pitchDone(cfg) && polling) { clearInterval(polling); polling = null; }
+    }
+    function refresh() {
+      return load().then(render).catch(function (e) {
+        console.error(e);
+        if (!lastCfg) hostBoard.textContent = 'Couldn\u2019t load the standings. Refresh to try again.';
+      });
+    }
+    function poll() {
+      if (document.hidden) return;
+      getJSON('books/data/competition.json?t=' + Date.now()).then(function (cfg) {
+        if (!cfg) return;
+        var now = JSON.stringify([cfg.pitchMarks, cfg.pitch, cfg.pitchFinal, cfg.final, cfg.reveal, cfg.weekRevealAt]);
+        if (now !== lastCfg) refresh();
+      }).catch(function () {});
+    }
+    refresh();
   }
 
   // The banner on The Floor: the top three, kept current with the same data.
@@ -391,8 +475,8 @@
     load().then(function (got) {
       var top = got.s.overall.filter(function (t) { return t.overall; }).slice(0, 3);
       list.textContent = '';
-      if (!shown(got.cfg)) {
-        list.appendChild(el('li', 'cpb-wait', 'Results and every book\u2019s performance are revealed after the stock pitch, ' + (got.cfg.revealLabel || got.cfg.pitchDay.label) + '.'));
+      if (!weekShown(got.cfg)) {
+        list.appendChild(el('li', 'cpb-wait', 'Trading-week results at ' + (got.cfg.weekRevealLabel || got.cfg.pitchDay.label) + ', then the pitch results live. Every book\u2019s performance follows ' + (got.cfg.revealLabel || 'after the pitch') + '.'));
         var sh = box.querySelector('[data-cpb-state]');
         if (sh) sh.textContent = 'Results sealed';
         var cta = box.querySelector('.cpb__cta');
@@ -409,7 +493,7 @@
         list.appendChild(li);
       });
       var st = box.querySelector('[data-cpb-state]');
-      if (st) st.textContent = got.cfg.final ? 'Trading week final' : 'Provisional standings';
+      if (st) st.textContent = pitchDone(got.cfg) ? 'Winners' : pitchMarked(got.s).length ? 'Pitch results coming in' : got.cfg.final ? 'Trading week final' : 'Provisional standings';
       box.classList.toggle('is-final', !!got.cfg.final);
     }).catch(function () { list.textContent = ''; });
   }
