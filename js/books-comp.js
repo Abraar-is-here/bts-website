@@ -393,6 +393,7 @@
       { label: 'Judges\u2019 marks', full: 'Judges\u2019 marks, added up across the judges', num: true, cell: function (t) { return M[t.id] ? String(M[t.id].total) : '–'; } },
       { label: 'Pitch points', num: true, cell: function (t) { return pts(t.pitchPts); } }
     ];
+    if (!done.some(function (t) { return M[t.id]; })) cols.splice(2, 1);
     host.appendChild(root.BooksUI.table(cols, done, { caption: 'Stock pitch, placed by the judges\u2019 marks', cls: 'cp-table cp-table--board' }));
     if (waiting.length && !pitchDone(cfg)) host.appendChild(el('p', 'cp-waiting', 'Still to be marked: ' + waiting.map(function (t) { return t.name; }).join(', ') + '.'));
   }
