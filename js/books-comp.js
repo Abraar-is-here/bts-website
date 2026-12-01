@@ -448,7 +448,6 @@
       li.appendChild(el('span', 'cp-podium__desk', t.desk));
       var p = pts(t.total); p.classList.add('cp-podium__pts');
       li.appendChild(p);
-      li.appendChild(el('span', 'cp-podium__split', t.weekPts + ' trading week + ' + (t.pitchPts || 0) + ' pitch'));
       ol.appendChild(li);
     });
     box.appendChild(ol);
