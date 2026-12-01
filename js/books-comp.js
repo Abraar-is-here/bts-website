@@ -160,12 +160,18 @@
       t.pitchPts = typeof pp === 'number' ? pp : null;
       t.total = t.weekPts + (t.pitchPts || 0);
     });
+    // Pitch points entered directly (cfg.pitch) still place the desks in the
+    // pitch table: by points, highest first.
+    if (!marked.length) {
+      var byPts = teams.filter(function (t) { return typeof t.pitchPts === 'number'; }).sort(function (x, y) { return y.pitchPts - x.pitchPts; });
+      byPts.forEach(function (t, i) { var q = byPts[i - 1]; t.pitchPlace = q && q.pitchPts === t.pitchPts ? q.pitchPlace : i + 1; });
+    }
     var overall = teams.slice().sort(function (a, b) {
-      return b.total - a.total || b.weekPts - a.weekPts || (a.place || 99) - (b.place || 99) || a.name.localeCompare(b.name);
+      return b.total - a.total || a.name.localeCompare(b.name);
     });
     overall.forEach(function (t, i) {
       var prev = overall[i - 1];
-      t.overall = !t.week && t.pitchPts == null ? null : prev && prev.overall && prev.total === t.total && prev.weekPts === t.weekPts ? prev.overall : i + 1;
+      t.overall = !t.week && t.pitchPts == null ? null : prev && prev.overall && prev.total === t.total ? prev.overall : i + 1;
     });
     return { teams: teams, racing: racing, overall: overall };
   }
@@ -384,7 +390,7 @@
     var cols = [
       { label: 'Place', cell: function (t) { return place(t.pitchPlace); } },
       { label: 'Team', cell: team },
-      { label: 'Judges\u2019 marks', full: 'Judges\u2019 marks, added up across the judges', num: true, cell: function (t) { return String(M[t.id].total); } },
+      { label: 'Judges\u2019 marks', full: 'Judges\u2019 marks, added up across the judges', num: true, cell: function (t) { return M[t.id] ? String(M[t.id].total) : '–'; } },
       { label: 'Pitch points', num: true, cell: function (t) { return pts(t.pitchPts); } }
     ];
     host.appendChild(root.BooksUI.table(cols, done, { caption: 'Stock pitch, placed by the judges\u2019 marks', cls: 'cp-table cp-table--board' }));
