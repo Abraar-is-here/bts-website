@@ -175,12 +175,13 @@
       var byPts = teams.filter(function (t) { return typeof t.pitchPts === 'number'; }).sort(function (x, y) { return y.pitchPts - x.pitchPts; });
       byPts.forEach(function (t, i) { var q = byPts[i - 1]; t.pitchPlace = q && q.pitchPts === t.pitchPts ? q.pitchPlace : i + 1; });
     }
+    // Equal totals are split by pitch points, the larger share of the score.
     var overall = teams.slice().sort(function (a, b) {
-      return b.total - a.total || a.name.localeCompare(b.name);
+      return b.total - a.total || (b.pitchPts || 0) - (a.pitchPts || 0) || a.name.localeCompare(b.name);
     });
     overall.forEach(function (t, i) {
       var prev = overall[i - 1];
-      t.overall = !t.week && t.pitchPts == null ? null : prev && prev.overall && prev.total === t.total ? prev.overall : i + 1;
+      t.overall = !t.week && t.pitchPts == null ? null : prev && prev.overall && prev.total === t.total && (prev.pitchPts || 0) === (t.pitchPts || 0) ? prev.overall : i + 1;
     });
     return { teams: teams, racing: racing, overall: overall };
   }
