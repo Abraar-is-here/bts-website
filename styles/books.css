@@ -678,8 +678,15 @@ body:has(> .ticker:not([hidden])) .bk { --bk-stick: calc(92px + var(--ticker-h))
 .cp-pointsrow th, .cp-pointsrow td { padding-right: 12px; }
 @media (max-width: 640px) {
   .cp-phases { grid-template-columns: minmax(0, 1fr); }
-  /* On a phone the standings show the total; the split is in the trading-week table below. */
-  .cp-table--board .cp-col-split { display: none; }
+  /* The split columns carry the sort buttons, so they stay on a phone, tightened. */
+  .cp-table--board th, .cp-table--board td { padding-left: 4px; padding-right: 4px; }
+  .cp-table--board .bk-swatch { display: none; }
+  .cp-table--board tr > :first-child { padding-left: 0; }
+  .cp-table--board .cp-sort { font-size: 0.75rem; }
+  .cp-table--board .cp-sort__long:has(+ .cp-sort__short) { display: none; }
+  .cp-table--board .cp-pts > span { display: none; }
+  .cp-table--board .cp-team { gap: 6px; }
+  .cp-table--board .cp-team__name { white-space: normal; }
 }
 /* Sealed until the pitch. */
 .cp-held { padding: clamp(22px, 3vw, 32px); border: 1px dashed rgba(255, 255, 255, 0.18); border-radius: 16px; text-align: center; }
@@ -747,3 +754,38 @@ body:has(> .ticker:not([hidden])) .bk { --bk-stick: calc(92px + var(--ticker-h))
 .cp-podium__pts { margin-top: 6px; font-size: 1.125rem; }
 .cp-podium__split { font-size: 0.8125rem; color: var(--text-secondary); }
 @media (max-width: 640px) { .cp-podium__list { grid-template-columns: minmax(0, 1fr); } }
+
+/* Sortable headings on the overall standings. */
+.cp-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+.cp-sort::after {
+  content: '';
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid currentColor;
+  opacity: 0.35;
+}
+.cp-sort.is-active { color: var(--accent-bright); }
+.cp-sort__short { display: none; }
+@media (max-width: 640px) { .cp-table--board .cp-sort__short { display: inline; } }
+.cp-sort.is-active::after { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .cp-sort:hover { color: var(--text-primary); }
+  .cp-sort.is-active:hover { color: var(--accent-bright); }
+}
+.cp-sort:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 3px; border-radius: 4px; }
+.cp-table--week .cp-pts--total strong, .cp-table--pitch .cp-pts--total strong { color: inherit; }

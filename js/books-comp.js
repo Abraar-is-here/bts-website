@@ -263,17 +263,51 @@
     host.appendChild(p);
   }
 
+  // Overall standings. The Trading week, Pitch and Total headings are buttons that
+  // re-rank the table by that column; Place follows the chosen ranking.
+  var boardSort = 'total';
   function leaderboard(host, cfg, s) {
     var rows = s.overall.filter(function (t) { return t.overall; });
-    var cols = [
-      { label: 'Place', cell: function (t) { return place(t.overall); } },
-      { label: 'Team', cell: team },
-      { label: 'Trading week', num: true, col: 'cp-col-split', cell: function (t) { return pts(t.weekPts); } },
-      { label: 'Pitch', num: true, col: 'cp-col-split', cell: function (t) { return t.pitchPts == null ? el('span', 'cp-muted', 'to come') : pts(t.pitchPts); } },
-      { label: 'Total', num: true, cell: function (t) { var p = pts(t.total); p.classList.add('cp-pts--total'); return p; } }
-    ];
     if (!rows.length) { host.appendChild(el('p', 'cp-empty', 'No team has an account value inside the week yet. The table fills in as each desk’s export arrives.')); return; }
-    host.appendChild(root.BooksUI.table(cols, rows, { caption: 'Overall standings', cls: 'cp-table cp-table--board' }));
+    var by = {
+      week: { place: function (t) { return t.place; }, label: 'trading week' },
+      pitch: { place: function (t) { return t.pitchPlace; }, label: 'pitch' },
+      total: { place: function (t) { return t.overall; }, label: 'total' }
+    };
+    var key = by[boardSort] ? boardSort : 'total';
+    var rank = by[key].place;
+    rows = rows.slice().sort(function (a, b) {
+      return (rank(a) || 99) - (rank(b) || 99) || a.name.localeCompare(b.name);
+    });
+    var cols = [
+      { label: 'Place', cell: function (t) { return place(rank(t)); } },
+      { label: 'Team', cell: team },
+      { label: 'Trading week', short: 'Week', sort: 'week', num: true, col: 'cp-col-split', cell: function (t) { return pts(t.weekPts); } },
+      { label: 'Pitch', sort: 'pitch', num: true, col: 'cp-col-split', cell: function (t) { return t.pitchPts == null ? el('span', 'cp-muted', 'to come') : pts(t.pitchPts); } },
+      { label: 'Total', sort: 'total', num: true, cell: function (t) { var p = pts(t.total); p.classList.add('cp-pts--total'); return p; } }
+    ];
+    var box = root.BooksUI.table(cols, rows, { caption: 'Standings, ranked by ' + by[key].label, cls: 'cp-table cp-table--board cp-table--' + key });
+    var ths = box.querySelectorAll('thead th');
+    cols.forEach(function (c, n) {
+      if (!c.sort) return;
+      var th = ths[n];
+      var b = el('button', 'cp-sort');
+      b.appendChild(el('span', 'cp-sort__long', c.label));
+      if (c.short) b.appendChild(el('span', 'cp-sort__short', c.short));
+      b.type = 'button';
+      th.textContent = '';
+      th.appendChild(b);
+      if (c.sort === key) { th.setAttribute('aria-sort', 'ascending'); b.classList.add('is-active'); }
+      b.addEventListener('click', function () {
+        if (boardSort === c.sort) return;
+        boardSort = c.sort;
+        host.textContent = '';
+        leaderboard(host, cfg, s);
+        var again = host.querySelector('.cp-sort.is-active');
+        if (again) again.focus();
+      });
+    });
+    host.appendChild(box);
   }
 
   function weekTable(host, cfg, s) {
@@ -451,7 +485,7 @@
       status(hostStatus, cfg, got.s);
       if (hostWinners && pitchDone(cfg)) podium(hostWinners, cfg, got.s);
       leaderboard(hostBoard, cfg, got.s);
-      if (hostPitch) pitchTable(hostPitch, cfg, got.s);
+
       weekChart(hostChart, cfg, got.s);
       if (got.s.racing.length) weekTable(hostWeek, cfg, got.s);
       else hostWeek.appendChild(el('p', 'cp-empty', 'Each team\u2019s week appears here once its export covers ' + cfg.week.label + '.'));
