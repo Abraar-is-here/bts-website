@@ -140,6 +140,15 @@
       t.place = prev && prev.score === t.score && prev.week.excess === t.week.excess && rv(prev) === rv(t) ? prev.place : i + 1;
       t.weekPts = pointsFor(P, t.place);
     });
+    // Published trading-week points (cfg.weekPoints) are final: once set they stand,
+    // whatever later revisions to the price data would make the live calculation say.
+    var WP = cfg.weekPoints || {};
+    if (Object.keys(WP).length) {
+      teams.forEach(function (t) { if (typeof WP[t.id] === 'number') t.weekPts = WP[t.id]; });
+      var byWeek = teams.filter(function (t) { return typeof WP[t.id] === 'number'; }).sort(function (x, y) { return WP[y.id] - WP[x.id]; });
+      byWeek.forEach(function (t, i) { var q = byWeek[i - 1]; t.place = q && WP[q.id] === WP[t.id] ? q.place : i + 1; });
+      racing.sort(function (x, y) { return (x.place || 99) - (y.place || 99); });
+    }
     // Pitch: the judges' marks from the scorecard, added up across the judges.
     // Desks are placed by the total and earn points from cfg.pitchPoints (the
     // week's table times 65/35: the week is 35% and the pitch 65%); a tie

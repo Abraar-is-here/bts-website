@@ -15,5 +15,6 @@
   "floorRevealAt": "2026-11-30T20:00:00Z",
   "revealLabel": "around 8 pm on Monday 30 November",
   "pitchMarks": {},
+  "weekPoints": {"ficc-manolo": 25, "ficc-val": 18, "eq-tom": 15, "ficc-anay": 12, "eq-tash": 10, "ficc-aled": 8, "macro-manasvi": 6, "eq-tolu": 4, "macro-lenny": 2, "eq-ibrahim": 1},
   "pitch": {"ficc-aled": 46, "macro-lenny": 33, "eq-tom": 28, "eq-tolu": 22, "eq-ibrahim": 19, "ficc-manolo": 15, "eq-tash": 11, "macro-manasvi": 7, "ficc-anay": 4, "ficc-val": 2}
 }
