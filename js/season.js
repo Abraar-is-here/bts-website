@@ -41,6 +41,11 @@
   });
 
   if (!on) return;
+  // The page's path, so overrides of a page's own styles apply to that page only
+  // (styles/season.css). /about and /about/index.html both read as /about/.
+  var path = location.pathname.replace(/index\.html$/, '');
+  if (!/\/$/.test(path) && !/\.[a-z]+$/i.test(path)) path += '/';
+  document.documentElement.setAttribute('data-season-page', path);
   document.documentElement.classList.add('season-xmas');
 
   // Snow: drawn into the aurora layer, so it sits behind every word on the page.

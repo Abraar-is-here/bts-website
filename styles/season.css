@@ -71,6 +71,7 @@ html.season-xmas body { background-color: #1f070c; }
 :where(html.season-xmas) ::selection { background: rgba(240, 195, 90, 0.32); }
 :where(html.season-xmas) .aurora::after { background: radial-gradient(120% 100% at 50% 0%, transparent 40%, rgba(22, 5, 9, 0.55) 100%); }
 :where(html.season-xmas) .nav__dropdown { background: rgba(26, 6, 10, 0.96); }
+@media (min-width: 1240px) { :where(html.season-xmas) .nav__dropdown { background: none; } }
 @media (hover: hover) and (pointer: fine) { :where(html.season-xmas) .btn--primary:hover { box-shadow: 0 0 44px rgba(31, 127, 74, 0.6), var(--shadow-pill); } }
 :where(html.season-xmas) .btn--whatsapp { color: #160509; }
 :where(html.season-xmas) .section:not(.hero):not(.panel), :where(html.season-xmas) main.page-dark { background: rgba(22, 5, 9, 0.50); }
@@ -234,108 +235,115 @@ html.season-xmas body { background-color: #1f070c; }
 :where(html.season-xmas) .bki-link { text-decoration-color: rgba(240, 195, 90, 0.4); }
 :where(html.season-xmas) .bki-field input::placeholder { color: rgba(251, 243, 234, 0.4); }
 :where(html.season-xmas) .bki-send { border: 1px solid rgba(251, 243, 234, 0.22); background: rgba(90, 13, 28, 0.45); }
-:where(html.season-xmas) .abt::before { background: radial-gradient(ellipse 95% 65% at 50% 12%,
+:where(html.season-xmas[data-season-page="/about/"]) .abt::before { background: radial-gradient(ellipse 95% 65% at 50% 12%,
                   rgba(22, 5, 9, 0.66) 0%, rgba(22, 5, 9, 0.34) 48%, transparent 78%); }
-:where(html.season-xmas) .principle:nth-child(2) { border-top-color: rgba(31, 127, 74, 0.55); }
-:where(html.season-xmas) .principle:nth-child(3) { border-top-color: rgba(201, 170, 168, 0.4); }
-:where(html.season-xmas) .onward a, :where(html.season-xmas) .onward__static { background: rgba(26, 6, 10, 0.6); }
-:where(html.season-xmas) .abt-photo { background: rgba(31, 7, 12, 0.6); }
-:where(html.season-xmas) .abt-photo figcaption { background: rgba(22, 5, 9, 0.72); color: #fbf3ea; }
-@media (min-width: 900px) { :where(html.season-xmas) .ladder li:not(:last-child)::after { background: linear-gradient(90deg, rgba(31, 127, 74, 0.9), rgba(201, 170, 168, 0.25)); } }
-:where(html.season-xmas) .dv-nav ul { background: rgba(26, 6, 10, 0.86); }
-:where(html.season-xmas) .dv-nav a[aria-current="true"] { color: #160509; }
-:where(html.season-xmas) .dv-hero::after { background: linear-gradient(90deg, rgba(18, 4, 8, 0.86) 0%, rgba(18, 4, 8, 0.45) 48%, rgba(18, 4, 8, 0.05) 100%), linear-gradient(0deg, rgba(18, 4, 8, 0.7) 0%, transparent 55%); }
-:where(html.season-xmas) .dv-hero__sum { color: rgba(251, 243, 234, 0.92); }
-:where(html.season-xmas) .facts > div { border-top: 1px solid rgba(201, 170, 168, 0.28); }
-:where(html.season-xmas) .desk-tab::after { background: linear-gradient(0deg, rgba(18, 4, 8, 0.85) 0%, rgba(18, 4, 8, 0.1) 60%); }
-:where(html.season-xmas) .desk-tab__more { color: rgba(251, 243, 234, 0.85); }
-@media (max-width: 640px) { :where(html.season-xmas) .dv-hero::after { background: linear-gradient(0deg, rgba(18, 4, 8, 0.9) 0%, rgba(18, 4, 8, 0.35) 65%, rgba(18, 4, 8, 0.15) 100%); } }
-:where(html.season-xmas) .ev-page::before { background: linear-gradient(180deg,
+:where(html.season-xmas[data-season-page="/about/"]) .principle:nth-child(2) { border-top-color: rgba(31, 127, 74, 0.55); }
+:where(html.season-xmas[data-season-page="/about/"]) .principle:nth-child(3) { border-top-color: rgba(201, 170, 168, 0.4); }
+:where(html.season-xmas[data-season-page="/about/"]) .onward a, :where(html.season-xmas[data-season-page="/about/"]) .onward__static { background: rgba(26, 6, 10, 0.6); }
+:where(html.season-xmas[data-season-page="/about/"]) .abt-photo { background: rgba(31, 7, 12, 0.6); }
+:where(html.season-xmas[data-season-page="/about/"]) .abt-photo figcaption { background: rgba(22, 5, 9, 0.72); color: #fbf3ea; }
+@media (min-width: 900px) { :where(html.season-xmas[data-season-page="/about/"]) .ladder li:not(:last-child)::after { background: linear-gradient(90deg, rgba(31, 127, 74, 0.9), rgba(201, 170, 168, 0.25)); } }
+:where(html.season-xmas[data-season-page="/analyst-programme/"]) .dv-nav ul { background: rgba(26, 6, 10, 0.86); }
+:where(html.season-xmas[data-season-page="/analyst-programme/"]) .dv-nav a[aria-current="true"] { color: #160509; }
+:where(html.season-xmas[data-season-page="/analyst-programme/"]) .dv-hero::after { background: linear-gradient(90deg, rgba(18, 4, 8, 0.86) 0%, rgba(18, 4, 8, 0.45) 48%, rgba(18, 4, 8, 0.05) 100%), linear-gradient(0deg, rgba(18, 4, 8, 0.7) 0%, transparent 55%); }
+:where(html.season-xmas[data-season-page="/analyst-programme/"]) .dv-hero__sum { color: rgba(251, 243, 234, 0.92); }
+:where(html.season-xmas[data-season-page="/analyst-programme/"]) .facts > div { border-top: 1px solid rgba(201, 170, 168, 0.28); }
+:where(html.season-xmas[data-season-page="/analyst-programme/"]) .desk-tab::after { background: linear-gradient(0deg, rgba(18, 4, 8, 0.85) 0%, rgba(18, 4, 8, 0.1) 60%); }
+:where(html.season-xmas[data-season-page="/analyst-programme/"]) .desk-tab__more { color: rgba(251, 243, 234, 0.85); }
+@media (max-width: 640px) { :where(html.season-xmas[data-season-page="/analyst-programme/"]) .dv-hero::after { background: linear-gradient(0deg, rgba(18, 4, 8, 0.9) 0%, rgba(18, 4, 8, 0.35) 65%, rgba(18, 4, 8, 0.15) 100%); } }
+:where(html.season-xmas[data-season-page="/events/amplifyme/"]) .ev-page::before { background: linear-gradient(180deg,
                   rgba(22, 5, 9, 0.72) 0%,
                   rgba(22, 5, 9, 0.55) 60%,
                   rgba(22, 5, 9, 0) 100%); }
-:where(html.season-xmas) .fact { background: rgba(31, 7, 12, 0.62); }
-:where(html.season-xmas) .ev::before { background: radial-gradient(ellipse 95% 70% at 50% 12%,
+:where(html.season-xmas[data-season-page="/events/amplifyme/"]) .fact { background: rgba(31, 7, 12, 0.62); }
+:where(html.season-xmas[data-season-page="/events/"]) .ev::before { background: radial-gradient(ellipse 95% 70% at 50% 12%,
                   rgba(22, 5, 9, 0.68) 0%, rgba(22, 5, 9, 0.34) 48%, transparent 78%); }
-:where(html.season-xmas) .term__link { border-bottom: 1px solid rgba(240, 195, 90, 0.4); }
-:where(html.season-xmas) .row__link { text-decoration-color: rgba(31, 127, 74, 0.75); }
-:where(html.season-xmas) .term { border-top: 2px solid rgba(201, 170, 168, 0.4); }
-:where(html.season-xmas) .term:nth-child(2) { border-top-color: rgba(31, 127, 74, 0.55); }
-:where(html.season-xmas) .rail-nav { background: rgba(26, 6, 10, 0.85); }
-@media (hover: hover) and (pointer: fine) { :where(html.season-xmas) .rail-nav:hover { background: rgba(26, 6, 10, 0.98); } }
-:where(html.season-xmas) .past-teaser { background: rgba(26, 6, 10, 0.55); }
-:where(html.season-xmas) .pe { background: linear-gradient(180deg, rgba(22, 5, 9, 0.3) 0, rgba(22, 5, 9, 0.62) 600px, rgba(22, 5, 9, 0.74) 100%); }
-:where(html.season-xmas) .pe__lead { color: rgba(251, 243, 234, 0.84); }
-:where(html.season-xmas) .year { border-top: 1px solid rgba(251, 243, 234, 0.3); }
-:where(html.season-xmas) .log__img { background: rgba(201, 170, 168, 0.1); }
-@media (hover: hover) and (pointer: fine) { :where(html.season-xmas) a.log__row:hover .log__title { text-decoration-color: rgba(240, 195, 90, 0.6); } }
-:where(html.season-xmas) .join-band { border: 1px solid rgba(240, 195, 90, 0.7); background: radial-gradient(ellipse 80% 120% at 100% 0%, rgba(240, 195, 90, 0.32) 0%, transparent 60%),
+:where(html.season-xmas[data-season-page="/events/"]) .term__link { border-bottom: 1px solid rgba(240, 195, 90, 0.4); }
+:where(html.season-xmas[data-season-page="/events/"]) .row__link { text-decoration-color: rgba(31, 127, 74, 0.75); }
+:where(html.season-xmas[data-season-page="/events/"]) .term { border-top: 2px solid rgba(201, 170, 168, 0.4); }
+:where(html.season-xmas[data-season-page="/events/"]) .term:nth-child(2) { border-top-color: rgba(31, 127, 74, 0.55); }
+:where(html.season-xmas[data-season-page="/events/"]) .rail-nav { background: rgba(26, 6, 10, 0.85); }
+@media (hover: hover) and (pointer: fine) { :where(html.season-xmas[data-season-page="/events/"]) .rail-nav:hover { background: rgba(26, 6, 10, 0.98); } }
+:where(html.season-xmas[data-season-page="/events/"]) .past-teaser { background: rgba(26, 6, 10, 0.55); }
+:where(html.season-xmas[data-season-page="/events/past/"]) .pe { background: linear-gradient(180deg, rgba(22, 5, 9, 0.3) 0, rgba(22, 5, 9, 0.62) 600px, rgba(22, 5, 9, 0.74) 100%); }
+:where(html.season-xmas[data-season-page="/events/past/"]) .pe__lead { color: rgba(251, 243, 234, 0.84); }
+:where(html.season-xmas[data-season-page="/events/past/"]) .year { border-top: 1px solid rgba(251, 243, 234, 0.3); }
+:where(html.season-xmas[data-season-page="/events/past/"]) .log__img { background: rgba(201, 170, 168, 0.1); }
+@media (hover: hover) and (pointer: fine) { :where(html.season-xmas[data-season-page="/events/past/"]) a.log__row:hover .log__title { text-decoration-color: rgba(240, 195, 90, 0.6); } }
+:where(html.season-xmas[data-season-page="/events/umushroom/"]) .ev-page::before { background: linear-gradient(180deg,
+                  rgba(22, 5, 9, 0.72) 0%,
+                  rgba(22, 5, 9, 0.55) 60%,
+                  rgba(22, 5, 9, 0) 100%); }
+:where(html.season-xmas[data-season-page="/events/umushroom/"]) .join-band { border: 1px solid rgba(240, 195, 90, 0.7); background: radial-gradient(ellipse 80% 120% at 100% 0%, rgba(240, 195, 90, 0.32) 0%, transparent 60%),
         linear-gradient(135deg, #18693c 0%, #1f7f4a 55%, #145a33 100%); box-shadow: 0 0 0 1px rgba(240, 195, 90, 0.18), 0 22px 56px -14px rgba(31, 127, 74, 0.7); }
-:where(html.season-xmas) .join-band__btn { color: #1f070c; box-shadow: 0 12px 32px rgba(22, 5, 9, 0.45); }
-@media (hover: hover) and (pointer: fine) { :where(html.season-xmas) .join-band__btn:hover { background: #fbf3ea; color: #1f070c; box-shadow: 0 16px 40px rgba(22, 5, 9, 0.5); } }
-:where(html.season-xmas) body { background: #1f070c; color: #fbf3ea; }
-:where(html.season-xmas) a { color: #f0c35a; }
-:where(html.season-xmas) .op { background: linear-gradient(180deg, rgba(22, 5, 9, 0.3) 0, rgba(22, 5, 9, 0.66) 560px, rgba(22, 5, 9, 0.8) 100%); }
-:where(html.season-xmas) .op-firm { background: rgba(22, 5, 9, 0.86); }
-:where(html.season-xmas) .op-firm__media::after { background: linear-gradient(180deg, transparent 60%, rgba(22, 5, 9, 0.86) 100%); }
-@media (hover: hover) and (pointer: fine) { :where(html.season-xmas) .op-role__apply:hover { background: rgba(240, 195, 90, 0.08); } }
-:where(html.season-xmas) .op-offer { background: rgba(22, 5, 9, 0.86); }
-:where(html.season-xmas) .op-empty { background: rgba(22, 5, 9, 0.86); }
-:where(html.season-xmas) .op-firm--side .op-firm__media::after { background: linear-gradient(90deg, transparent 75%, rgba(22, 5, 9, 0.86) 100%); }
-:where(html.season-xmas) .op-code button { background: rgba(240, 195, 90, 0.14); }
-@media (max-width: 860px) { :where(html.season-xmas) .op-firm--side .op-firm__media::after { background: linear-gradient(180deg, transparent 60%, rgba(22, 5, 9, 0.86) 100%); } }
-:where(html.season-xmas) .legal::before { background: radial-gradient(ellipse 95% 60% at 50% 8%,
+:where(html.season-xmas[data-season-page="/events/umushroom/"]) .join-band__btn { color: #1f070c; box-shadow: 0 12px 32px rgba(22, 5, 9, 0.45); }
+@media (hover: hover) and (pointer: fine) { :where(html.season-xmas[data-season-page="/events/umushroom/"]) .join-band__btn:hover { background: #fbf3ea; color: #1f070c; box-shadow: 0 16px 40px rgba(22, 5, 9, 0.5); } }
+:where(html.season-xmas[data-season-page="/events/umushroom/join/"]) body { background: #1f070c; color: #fbf3ea; }
+:where(html.season-xmas[data-season-page="/events/umushroom/join/"]) a { color: #f0c35a; }
+:where(html.season-xmas[data-season-page="/opportunities/"]) .op { background: linear-gradient(180deg, rgba(22, 5, 9, 0.3) 0, rgba(22, 5, 9, 0.66) 560px, rgba(22, 5, 9, 0.8) 100%); }
+:where(html.season-xmas[data-season-page="/opportunities/"]) .op-firm { background: rgba(22, 5, 9, 0.86); }
+:where(html.season-xmas[data-season-page="/opportunities/"]) .op-firm__media::after { background: linear-gradient(180deg, transparent 60%, rgba(22, 5, 9, 0.86) 100%); }
+@media (hover: hover) and (pointer: fine) { :where(html.season-xmas[data-season-page="/opportunities/"]) .op-role__apply:hover { background: rgba(240, 195, 90, 0.08); } }
+:where(html.season-xmas[data-season-page="/opportunities/"]) .op-offer { background: rgba(22, 5, 9, 0.86); }
+:where(html.season-xmas[data-season-page="/opportunities/"]) .op-empty { background: rgba(22, 5, 9, 0.86); }
+:where(html.season-xmas[data-season-page="/opportunities/"]) .op-firm--side .op-firm__media::after { background: linear-gradient(90deg, transparent 75%, rgba(22, 5, 9, 0.86) 100%); }
+:where(html.season-xmas[data-season-page="/opportunities/"]) .op-code button { background: rgba(240, 195, 90, 0.14); }
+@media (max-width: 860px) { :where(html.season-xmas[data-season-page="/opportunities/"]) .op-firm--side .op-firm__media::after { background: linear-gradient(180deg, transparent 60%, rgba(22, 5, 9, 0.86) 100%); } }
+:where(html.season-xmas[data-season-page="/privacy/"]) .legal::before { background: radial-gradient(ellipse 95% 60% at 50% 8%,
                   rgba(22, 5, 9, 0.72) 0%, rgba(22, 5, 9, 0.38) 46%, transparent 76%); }
-:where(html.season-xmas) .legal__toc { background: rgba(31, 7, 12, 0.4); }
-:where(html.season-xmas) .legal__note { border: 1px solid rgba(240, 195, 90, 0.3); background: rgba(31, 7, 12, 0.5); }
-:where(html.season-xmas) .px { background: linear-gradient(180deg,
+:where(html.season-xmas[data-season-page="/privacy/"]) .legal__toc { background: rgba(31, 7, 12, 0.4); }
+:where(html.season-xmas[data-season-page="/privacy/"]) .legal__note { border: 1px solid rgba(240, 195, 90, 0.3); background: rgba(31, 7, 12, 0.5); }
+:where(html.season-xmas[data-season-page="/prospectus/"]) .px { background: linear-gradient(180deg,
                   rgba(22, 5, 9, 0.35) 0,
                   rgba(22, 5, 9, 0.6) 900px,
                   rgba(22, 5, 9, 0.7) 100%); }
-:where(html.season-xmas) .px-hero__lead { color: rgba(251, 243, 234, 0.82); }
-:where(html.season-xmas) .funnel__label { color: rgba(251, 243, 234, 0.86); }
-:where(html.season-xmas) .funnel__track { background: rgba(201, 170, 168, 0.1); }
-:where(html.season-xmas) .funnel__bar { background: rgba(201, 170, 168, 0.55); }
-:where(html.season-xmas) .proof__shot { background: rgba(22, 5, 9, 0.6); }
-:where(html.season-xmas) .tier { background: radial-gradient(ellipse 60% 90% at 0% 0%, var(--glow) 0%, transparent 70%),
+:where(html.season-xmas[data-season-page="/prospectus/"]) .px-hero__lead { color: rgba(251, 243, 234, 0.82); }
+:where(html.season-xmas[data-season-page="/prospectus/"]) .funnel__label { color: rgba(251, 243, 234, 0.86); }
+:where(html.season-xmas[data-season-page="/prospectus/"]) .funnel__track { background: rgba(201, 170, 168, 0.1); }
+:where(html.season-xmas[data-season-page="/prospectus/"]) .funnel__bar { background: rgba(201, 170, 168, 0.55); }
+:where(html.season-xmas[data-season-page="/prospectus/"]) .proof__shot { background: rgba(22, 5, 9, 0.6); }
+:where(html.season-xmas[data-season-page="/prospectus/"]) .tier { background: radial-gradient(ellipse 60% 90% at 0% 0%, var(--glow) 0%, transparent 70%),
         rgba(26, 6, 10, 0.74); }
-:where(html.season-xmas) .tier__row.is-none dd { color: rgba(251, 243, 234, 0.56); }
-:where(html.season-xmas) .tier--gold .tier__cta { color: #1f070c; }
-:where(html.season-xmas) .bespoke { border: 1px solid rgba(240, 195, 90, 0.35); }
-:where(html.season-xmas) .px-close::after { background: linear-gradient(90deg,
+:where(html.season-xmas[data-season-page="/prospectus/"]) .tier__row.is-none dd { color: rgba(251, 243, 234, 0.56); }
+:where(html.season-xmas[data-season-page="/prospectus/"]) .tier--gold .tier__cta { color: #1f070c; }
+:where(html.season-xmas[data-season-page="/prospectus/"]) .bespoke { border: 1px solid rgba(240, 195, 90, 0.35); }
+:where(html.season-xmas[data-season-page="/prospectus/"]) .px-close::after { background: linear-gradient(90deg,
                   rgba(22, 5, 9, 0.95) 0%,
                   rgba(22, 5, 9, 0.86) 45%,
                   rgba(22, 5, 9, 0.4) 100%); }
-:where(html.season-xmas) .px-close p { color: rgba(251, 243, 234, 0.84); }
-:where(html.season-xmas) .px-close .px-close__who { color: rgba(251, 243, 234, 0.7); }
-:where(html.season-xmas) .px-toast { border: 1px solid rgba(240, 195, 90, 0.35); background: rgba(22, 5, 9, 0.92); }
-@media (max-width: 640px) { :where(html.season-xmas) .px-close::after { background: linear-gradient(180deg, rgba(22, 5, 9, 0.55) 0%, rgba(22, 5, 9, 0.95) 55%); } }
-@media print { :where(html.season-xmas) .funnel__row--key .funnel__bar { background: #1f070c !important; } }
-:where(html.season-xmas) .rs { background: linear-gradient(180deg, rgba(22, 5, 9, 0.35) 0, rgba(22, 5, 9, 0.62) 700px, rgba(22, 5, 9, 0.72) 100%); }
-:where(html.season-xmas) .rs__lead { color: rgba(251, 243, 234, 0.84); }
-:where(html.season-xmas) .rs__lead a { text-decoration-color: rgba(240, 195, 90, 0.45); }
-@media (hover: hover) and (pointer: fine) { :where(html.season-xmas) .report a:hover .report__title { text-decoration-color: rgba(240, 195, 90, 0.6); } }
-:where(html.season-xmas) .skel { background: rgba(201, 170, 168, 0.14); }
-:where(html.season-xmas) .rl { background: linear-gradient(180deg, rgba(22, 5, 9, 0.3) 0, rgba(22, 5, 9, 0.62) 640px, rgba(22, 5, 9, 0.74) 100%); }
-:where(html.season-xmas) .rl p, :where(html.season-xmas) .rl li { color: rgba(251, 243, 234, 0.84); }
-:where(html.season-xmas) .rl th, :where(html.season-xmas) .rl td { color: rgba(251, 243, 234, 0.84); }
-:where(html.season-xmas) .rm { background: linear-gradient(180deg, rgba(22, 5, 9, 0.45) 0, rgba(22, 5, 9, 0.72) 640px, rgba(22, 5, 9, 0.8) 100%); }
-:where(html.season-xmas) .ev__link { color: #1f070c; box-shadow: 0 6px 16px -6px rgba(22, 5, 9, 0.6); }
-@media (hover: hover) and (pointer: fine) { :where(html.season-xmas) .ev__link:hover { background: #fbeedd; } }
-:where(html.season-xmas) .cal__day--bts { background: #18693c; box-shadow: 0 16px 36px -18px rgba(31, 127, 74, 0.95); }
-:where(html.season-xmas) .ag--bts { background: #18693c; }
-:where(html.season-xmas) .sel::before { background: linear-gradient(180deg,
+:where(html.season-xmas[data-season-page="/prospectus/"]) .px-close p { color: rgba(251, 243, 234, 0.84); }
+:where(html.season-xmas[data-season-page="/prospectus/"]) .px-close .px-close__who { color: rgba(251, 243, 234, 0.7); }
+:where(html.season-xmas[data-season-page="/prospectus/"]) .px-toast { border: 1px solid rgba(240, 195, 90, 0.35); background: rgba(22, 5, 9, 0.92); }
+@media (max-width: 640px) { :where(html.season-xmas[data-season-page="/prospectus/"]) .px-close::after { background: linear-gradient(180deg, rgba(22, 5, 9, 0.55) 0%, rgba(22, 5, 9, 0.95) 55%); } }
+@media print { :where(html.season-xmas[data-season-page="/prospectus/"]) .px { background: none; } }
+@media print { :where(html.season-xmas[data-season-page="/prospectus/"]) .funnel__track { background: #eee !important; } }
+@media print { :where(html.season-xmas[data-season-page="/prospectus/"]) .funnel__bar { background: #333 !important; } }
+@media print { :where(html.season-xmas[data-season-page="/prospectus/"]) .funnel__row--key .funnel__bar { background: #1f070c !important; } }
+:where(html.season-xmas[data-season-page="/research/"]) .rs { background: linear-gradient(180deg, rgba(22, 5, 9, 0.35) 0, rgba(22, 5, 9, 0.62) 700px, rgba(22, 5, 9, 0.72) 100%); }
+:where(html.season-xmas[data-season-page="/research/"]) .rs__lead { color: rgba(251, 243, 234, 0.84); }
+:where(html.season-xmas[data-season-page="/research/"]) .rs__lead a { text-decoration-color: rgba(240, 195, 90, 0.45); }
+@media (hover: hover) and (pointer: fine) { :where(html.season-xmas[data-season-page="/research/"]) .report a:hover .report__title { text-decoration-color: rgba(240, 195, 90, 0.6); } }
+:where(html.season-xmas[data-season-page="/research/"]) .skel { background: rgba(201, 170, 168, 0.14); }
+:where(html.season-xmas[data-season-page="/roadmap/ibkr-rules/"]) .rl { background: linear-gradient(180deg, rgba(22, 5, 9, 0.3) 0, rgba(22, 5, 9, 0.62) 640px, rgba(22, 5, 9, 0.74) 100%); }
+:where(html.season-xmas[data-season-page="/roadmap/ibkr-rules/"]) .rl p, :where(html.season-xmas[data-season-page="/roadmap/ibkr-rules/"]) .rl li { color: rgba(251, 243, 234, 0.84); }
+:where(html.season-xmas[data-season-page="/roadmap/ibkr-rules/"]) .rl th, :where(html.season-xmas[data-season-page="/roadmap/ibkr-rules/"]) .rl td { color: rgba(251, 243, 234, 0.84); }
+:where(html.season-xmas[data-season-page="/roadmap/"]) .rm { background: linear-gradient(180deg, rgba(22, 5, 9, 0.45) 0, rgba(22, 5, 9, 0.72) 640px, rgba(22, 5, 9, 0.8) 100%); }
+:where(html.season-xmas[data-season-page="/roadmap/"]) .ev__link { color: #1f070c; box-shadow: 0 6px 16px -6px rgba(22, 5, 9, 0.6); }
+@media (hover: hover) and (pointer: fine) { :where(html.season-xmas[data-season-page="/roadmap/"]) .ev__link:hover { background: #fbeedd; } }
+:where(html.season-xmas[data-season-page="/roadmap/"]) .cal__day--bts { background: #18693c; box-shadow: 0 16px 36px -18px rgba(31, 127, 74, 0.95); }
+:where(html.season-xmas[data-season-page="/roadmap/"]) .ag--bts { background: #18693c; }
+:where(html.season-xmas[data-season-page="/selection/"]) .sel::before { background: linear-gradient(180deg,
                   rgba(22, 5, 9, 0.72) 0%,
                   rgba(22, 5, 9, 0.55) 60%,
                   rgba(22, 5, 9, 0) 100%); }
-:where(html.season-xmas) .pullout { background: rgba(31, 127, 74, 0.08); }
-:where(html.season-xmas) .team-card__overlay { background: rgba(31, 7, 12, 0.72); }
-:where(html.season-xmas) .analysts__toggle { color: rgba(251, 243, 234, 0.45); }
-:where(html.season-xmas) .analysts__toggle[aria-expanded="true"] { color: rgba(251, 243, 234, 0.7); }
-@media (hover: hover) and (pointer: fine) { :where(html.season-xmas) .analysts__toggle:hover { color: rgba(251, 243, 234, 0.85); } }
-:where(html.season-xmas) .analysts__list li { color: rgba(251, 243, 234, 0.72); }
-:where(html.season-xmas) .team-card__photo--open { background: rgba(31, 7, 12, 0.45); }
-:where(html.season-xmas) .vs { background: linear-gradient(180deg, rgba(22, 5, 9, 0.3) 0, rgba(22, 5, 9, 0.62) 640px, rgba(22, 5, 9, 0.74) 100%); }
-:where(html.season-xmas) .vs__lead { color: rgba(251, 243, 234, 0.86); }
-:where(html.season-xmas) .vs__private { border: 1px solid rgba(240, 195, 90, 0.4); background: rgba(240, 195, 90, 0.08); }
-:where(html.season-xmas) .vs__facts { border-top: 1px solid rgba(251, 243, 234, 0.3); }
+:where(html.season-xmas[data-season-page="/selection/"]) .pullout { background: rgba(31, 127, 74, 0.08); }
+:where(html.season-xmas[data-season-page="/team/"]) .team-card__overlay { background: rgba(31, 7, 12, 0.72); }
+:where(html.season-xmas[data-season-page="/team/"]) .analysts__toggle { color: rgba(251, 243, 234, 0.45); }
+:where(html.season-xmas[data-season-page="/team/"]) .analysts__toggle[aria-expanded="true"] { color: rgba(251, 243, 234, 0.7); }
+@media (hover: hover) and (pointer: fine) { :where(html.season-xmas[data-season-page="/team/"]) .analysts__toggle:hover { color: rgba(251, 243, 234, 0.85); } }
+:where(html.season-xmas[data-season-page="/team/"]) .analysts__list li { color: rgba(251, 243, 234, 0.72); }
+:where(html.season-xmas[data-season-page="/team/"]) .team-card__photo--open { background: rgba(31, 7, 12, 0.45); }
+:where(html.season-xmas[data-season-page="/visits/futures-first/"]) .vs { background: linear-gradient(180deg, rgba(22, 5, 9, 0.3) 0, rgba(22, 5, 9, 0.62) 640px, rgba(22, 5, 9, 0.74) 100%); }
+:where(html.season-xmas[data-season-page="/visits/futures-first/"]) .vs__lead { color: rgba(251, 243, 234, 0.86); }
+:where(html.season-xmas[data-season-page="/visits/futures-first/"]) .vs__private { border: 1px solid rgba(240, 195, 90, 0.4); background: rgba(240, 195, 90, 0.08); }
+:where(html.season-xmas[data-season-page="/visits/futures-first/"]) .vs__facts { border-top: 1px solid rgba(251, 243, 234, 0.3); }
